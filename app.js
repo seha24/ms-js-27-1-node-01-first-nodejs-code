@@ -1,25 +1,14 @@
-const http = require('http');
+const express = require('express');
 
-const server = http.createServer((request, response) => {
-  let body = [];
+const app = express();
 
-  request.on('data', (chunk) => {
-    body.push(chunk);
-  });
-
-  request.on('end', () => {
-    body = Buffer.concat(body).toString();
-    // let userName = body.split('=')[1];
-    let userName = 'Unknwon user';
-
-    if (body) {
-      userName = body.split('=')[1];
-    }
-
-    response.setHeader('Content-type', 'text/html');
-    response.write(`<h1>${userName}</h1><form method="POST" action="/"><input name="username" type="text"><button type="submit">Send</button></form>`);
-    response.end();
-  });
+app.use((req, res, next) => {
+  res.setHeader('Content-type', 'text/html');
+  next();
 });
 
-server.listen(3000);
+app.use((req, res, next) => {
+  res.send('<h2>Hello!</h2>');
+});
+
+app.listen(3000);
